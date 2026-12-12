@@ -1,0 +1,20 @@
+TraceProof QNX probe build evidence
+date: 2026-12-11T23:58:11+00:00
+status: cross-compiled, runtime UNVERIFIED (no QNX target/QEMU run yet)
+
+QNX_HOST=/home/hatch/qnx/sdp800/host/linux/x86_64
+ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0
+rm -f probe-x86_64 probe-aarch64
+qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror -O2 probe.c -o probe-x86_64
+qcc -Vgcc_ntoaarch64le -Wall -Wextra -Werror -O2 probe.c -o probe-aarch64
+
+-rwxrwx--- 1 root nogroup 14000 Dec 11 23:58 probe-aarch64
+-rwxrwx--- 1 root nogroup 13760 Dec 11 23:58 probe-x86_64
+
+probe-x86_64:  ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=b52e8c3523885bd495ea762f8e55b15f, with debug_info, not stripped
+probe-aarch64: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=bbcac4b66d06832d35cb828d540c7477, with debug_info, not stripped
+
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+  Class:                             ELF64
+  Machine:                           AArch64
